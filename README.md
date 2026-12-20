@@ -82,9 +82,8 @@ individual-member CSV.
 
 | Variable | Unit | Description |
 | --- | --- | --- |
-| `Snow_sub_ground` or `SnowSublimation` | mm/day | Ground snow sublimation |
-| `Snow_sub_canopy`, `CanopySnowSublimation` or `sIntE_mm` | mm/day | Canopy snow sublimation |
-| `Ql_snow` | Native model energy units | Snowpack latent heat flux |
+| `Ql_snow` | mm/day | Ground snow sublimation / Ground Snowpack latent heat flux|
+| `sIntE_mm` | mm/day | Canopy snow sublimation |
 
 ## 4. Derived quantities and usage notes
 
