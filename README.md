@@ -87,15 +87,10 @@ SWE = Wice + Wliq
 Esnow = ground snow sublimation + canopy snow sublimation
 ET (as defined in the manuscript) = Ei + Es + E_Rip + Tr + Esnow
 ```
-
-When a direct ground snow sublimation output is unavailable, the plotting
-and export code uses `max(0, -Ql_snow / 2.80)` in mm/day. The approximation
-assumes a daily latent heat flux in MJ/m²/day and the original negative
-sign convention for sublimation.
-
-**Note:** If the original ET differs from the manuscript-defined component sum, `ET` retains the original model output and `ET_paper` contains the calculated total including snow sublimation. Use `ET_paper` for manuscript water balance analyses when that column exists.
-
-Two additional quantities in the ensemble-mean CSV are calculated within each member before averaging:
+Ground snow sublimation (mm/day) is estimated from the snowpack latent
+heat flux using `max(0, -Ql_snow / 2.80)`.
+Total snow sublimation (`Esnow`) is calculated as the sum of ground
+snow sublimation and canopy snow sublimation (`sIntE_mm`).
 
 - `Es_total = Es + E_Rip` (mm/day)
 - `Subsurface_storage = STO + GW + RZ` (mm)
