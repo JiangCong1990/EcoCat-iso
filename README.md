@@ -30,16 +30,21 @@ variability and calculate their own ensemble statistics.
 
 ## 2. Files and data structure
 
-The data export contains the following files:
+The data export contains two CSV files:
 
-| File / worksheet | Contents |
+| File | Contents |
 | --- | --- |
-| `EcoCat_iso_Krycklan_C2_daily_2003_2023.xlsx` — `Daily_mean` | Daily precipitation, potential evapotranspiration (PET) and ensemble-mean simulation outputs. |
-| `EcoCat_iso_Krycklan_C2_daily_2003_2023.xlsx` — `Ensemble_members` | Daily precipitation, PET and individual simulation outputs for all 20 retained parameter sets. |
+| `EcoCat_iso_Krycklan_C2_daily_2003_2023.csv` | Daily precipitation, potential evapotranspiration (PET) and individual simulation outputs for all 20 retained parameter sets, preserving original numerical precision and missing-value markers. |
+| `EcoCat_iso_Krycklan_C2_daily_2003_2023_mean.csv` | Daily precipitation, PET and ensemble-mean simulation outputs across the 20 retained parameter sets. |
 
-Dates use `YYYY-MM-DD` format. A suffix such as `_1` or `.1` identifies ensemble member 1; suffixes 1–20 identify the retained parameter sets. Precipitation and PET are common inputs, so they are not repeated for each member.
-No additional observational time series are included. Missing values are
-represented by `NA` or the original missing-value markers in the CSV.
+Both files contain one row per day, with dates in `YYYY-MM-DD` format.
+In the individual-member CSV, a suffix such as `_1` or `.1` identifies ensemble
+member 1; suffixes 1–20 identify the retained parameter sets. Variable names
+in the ensemble-mean CSV have no member suffix. Precipitation and PET are
+common inputs and are included once per file, rather than repeated for each
+member. No additional observational time series are included. Missing values
+are represented by `NA` or the original missing-value markers in the
+individual-member CSV.
 
 ## 3. Variable definitions and units
 
@@ -62,6 +67,8 @@ represented by `NA` or the original missing-value markers in the CSV.
 | `Es` | mm/day | Upland soil evaporation |
 | `E_Rip` | mm/day | Riparian-zone evaporation |
 | `Tr` | mm/day | Transpiration |
+| `Ql_snow` | MJ/m²/day | Ground snowpack latent heat flux used to estimate ground snow sublimation |
+| `sIntE_mm` | mm/day | Canopy snow sublimation |
 | `Esnow` | mm/day | Total snow sublimation (ground and canopy) |
 | `ET` | mm/day | Total evapotranspiration, or original model ET (see Section 4) |
 | `ageSoil` | days | Mean age of upland soil water |
@@ -73,14 +80,6 @@ represented by `NA` or the original missing-value markers in the CSV.
 | `ageRZ_Stream` | days | Mean age of riparian subsurface discharge |
 | `ageTr` | days | Mean age of transpired water |
 
-**Additional source variables** may be included when used to calculate `Esnow`:
-
-| Variable | Unit | Description |
-| --- | --- | --- |
-| `Snow_sub_ground` or `SnowSublimation` | mm/day | Ground snow sublimation |
-| `Snow_sub_canopy`, `CanopySnowSublimation` or `sIntE_mm` | mm/day | Canopy snow sublimation |
-| `Ql_snow` | Native model energy units | Snowpack latent heat flux |
-
 ## 4. Derived quantities and usage notes
 
 ```text
@@ -88,15 +87,10 @@ SWE = Wice + Wliq
 Esnow = ground snow sublimation + canopy snow sublimation
 ET (as defined in the manuscript) = Ei + Es + E_Rip + Tr + Esnow
 ```
-
-When a direct ground snow sublimation output is unavailable, the plotting
-and export code uses `max(0, -Ql_snow / 2.80)` in mm/day. The approximation
-assumes a daily latent heat flux in MJ/m²/day and the original negative
-sign convention for sublimation.
-
-**Note:** If the original ET differs from the manuscript-defined component sum, `ET` retains the original model output and `ET_paper` contains the calculated total including snow sublimation. Use `ET_paper` for manuscript water balance analyses when that column exists.
-
-Two additional quantities in `Daily_mean` are calculated within each member before averaging:
+Ground snow sublimation (mm/day) is estimated from the snowpack latent
+heat flux using `max(0, -Ql_snow / 2.80)`.
+Total snow sublimation (`Esnow`) is calculated as the sum of ground
+snow sublimation and canopy snow sublimation (`sIntE_mm`).
 
 - `Es_total = Es + E_Rip` (mm/day)
 - `Subsurface_storage = STO + GW + RZ` (mm)
@@ -107,8 +101,8 @@ retained in individual member outputs. Water ages may be undefined when
 the corresponding storage or flux is absent. The age values describe means
 within stores or within outgoing fluxes, not full age distributions.
 
-Units and spatial scaling follow the original model outputs. The CSV is
-recommended for analyses requiring the full original numerical precision.
+Units and spatial scaling follow the original model outputs. The individual-member
+CSV is recommended for analyses requiring the full original numerical precision.
 The daily means are a convenient overview; manuscript-specific monthly or
 seasonal analyses and uncertainty ranges should be calculated from the
 individual member series.
