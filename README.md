@@ -67,6 +67,8 @@ individual-member CSV.
 | `Es` | mm/day | Upland soil evaporation |
 | `E_Rip` | mm/day | Riparian-zone evaporation |
 | `Tr` | mm/day | Transpiration |
+| `Ql_snow` | MJ/m²/day | Ground snowpack latent heat flux used to estimate ground snow sublimation |
+| `sIntE_mm` | mm/day | Canopy snow sublimation |
 | `Esnow` | mm/day | Total snow sublimation (ground and canopy) |
 | `ET` | mm/day | Total evapotranspiration, or original model ET (see Section 4) |
 | `ageSoil` | days | Mean age of upland soil water |
