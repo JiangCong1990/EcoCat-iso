@@ -35,8 +35,7 @@ The data export contains the following files:
 | File / worksheet | Contents |
 | --- | --- |
 | `EcoCat_iso_Krycklan_C2_daily_2003_2023.xlsx` — `Daily_mean` | Daily precipitation, potential evapotranspiration (PET) and ensemble-mean simulation outputs. |
-| Excel — `Ensemble_members` | Daily precipitation, PET and individual simulation outputs for all 20 retained parameter sets. |
-| `EcoCat_iso_Krycklan_C2_daily_2003_2023.csv` | Optional machine-readable equivalent of `Ensemble_members`, retaining original numeric text and missing-value markers. |
+| `EcoCat_iso_Krycklan_C2_daily_2003_2023.xlsx` — `Ensemble_members` | Daily precipitation, PET and individual simulation outputs for all 20 retained parameter sets. |
 
 Dates use `YYYY-MM-DD` format. A suffix such as `_1` or `.1` identifies ensemble member 1; suffixes 1–20 identify the retained parameter sets. Precipitation and PET are common inputs, so they are not repeated for each member.
 No additional observational time series are included. Missing values are
