@@ -80,13 +80,6 @@ individual-member CSV.
 | `ageRZ_Stream` | days | Mean age of riparian subsurface discharge |
 | `ageTr` | days | Mean age of transpired water |
 
-**Additional source variables** may be included when used to calculate `Esnow`:
-
-| Variable | Unit | Description |
-| --- | --- | --- |
-| `Ql_snow` | mm/day | Ground snow sublimation / Ground Snowpack latent heat flux|
-| `sIntE_mm` | mm/day | Canopy snow sublimation |
-
 ## 4. Derived quantities and usage notes
 
 ```text
